@@ -8,7 +8,7 @@ $100 dinner was $25, the $100 credit card charge stops double-counting.
 
 ```bash
 cp .env.local.example .env.local
-# fill in ANTHROPIC_API_KEY and SPLITWISE_API_KEY
+# fill in OPENAI_API_KEY and SPLITWISE_API_KEY
 npm install
 npm run dev
 ```
@@ -17,14 +17,14 @@ Open http://localhost:3000.
 
 ### Getting keys
 
-- **Anthropic**: https://console.anthropic.com/
+- **OpenAI**: https://platform.openai.com/api-keys (uses `gpt-4o` by default; override with `OPENAI_MODEL`)
 - **Splitwise**: https://secure.splitwise.com/oauth_clients — "Register your
   application," then click "Generate API key." Works on the free plan.
 
 ## Flow
 
 1. `/import` — upload credit card / Venmo / Splitwise CSVs, or screenshots
-   (parsed with Claude vision), or sync Splitwise via API.
+   (parsed with GPT vision), or sync Splitwise via API.
 2. `/reconcile` — review suggested merges, pick the real match, confirm.
 3. `/` — dashboard shows monthly true-spend by category.
 
@@ -37,7 +37,7 @@ transactions within ±3 days and score candidates on:
 - **Date**: exact / ±1 / ±3.
 - **Payer**: "I paid" in Splitwise → expect CC charge. "They paid" →
   expect Venmo outflow from you.
-- **Merchant**: Claude judges whether "dinner" and "TACO BELL #1234" are the
+- **Merchant**: GPT judges whether "dinner" and "TACO BELL #1234" are the
   same thing, in one batched call.
 
 Composite score ≥ 0.45 = suggested. You confirm, and the merged entry
