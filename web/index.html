@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Our Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= PROFILE SELECT ================= -->
+  <section id="profile-screen" class="screen active">
+    <div class="profile-wrap">
+      <h1 class="profile-title">Who's watching?</h1>
+      <div class="profile-grid" id="profile-grid">
+        <!-- profiles injected by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TUDUM INTRO ================= -->
+  <section id="intro-screen" class="screen">
+    <div class="tudum-stage">
+      <div class="tudum-logo" id="tudum-logo">
+        <span class="tudum-letter">N</span>
+        <span class="tudum-shine"></span>
+      </div>
+      <div class="tudum-wordmark" id="tudum-wordmark"></div>
+    </div>
+  </section>
+
+  <!-- ================= BROWSE / HOME ================= -->
+  <section id="browse-screen" class="screen">
+    <header class="nav">
+      <div class="nav-brand" id="nav-brand">NETFLIX</div>
+      <nav class="nav-links">
+        <a class="active">Home</a>
+        <a>Our Shows</a>
+        <a>My List</a>
+      </nav>
+      <div class="nav-right">
+        <span class="nav-avatar" id="nav-avatar"></span>
+      </div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-bg" id="hero-bg"></div>
+      <div class="hero-fade"></div>
+      <div class="hero-content">
+        <h1 class="hero-title" id="hero-title"></h1>
+        <p class="hero-tagline" id="hero-tagline"></p>
+        <p class="hero-description" id="hero-description"></p>
+        <div class="hero-buttons">
+          <button class="btn btn-play" id="hero-play">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            Play
+          </button>
+          <button class="btn btn-info">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11 17h2v-6h-2v6zm1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zM11 9h2V7h-2v2z"/></svg>
+            More Info
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main class="rows" id="rows">
+      <!-- rows injected by app.js -->
+    </main>
+
+    <footer class="footer">
+      <button class="ending-btn" id="ending-btn">Watch the Finale →</button>
+    </footer>
+  </section>
+
+  <!-- ================= WATCH (PLAYER) ================= -->
+  <section id="watch-screen" class="screen">
+    <button class="watch-back" id="watch-back" aria-label="Back">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <div class="watch-stage" id="watch-stage">
+      <!-- video or slideshow injected by app.js -->
+    </div>
+    <div class="watch-caption" id="watch-caption"></div>
+    <div class="watch-title" id="watch-title"></div>
+  </section>
+
+  <!-- ================= CREDITS / FINALE ================= -->
+  <section id="credits-screen" class="screen">
+    <div class="credits-stars"></div>
+    <div class="credits-roll" id="credits-roll">
+      <!-- injected by app.js -->
+    </div>
+    <button class="credits-replay" id="credits-replay">Watch Again</button>
+  </section>
+
+  <!-- Audio elements -->
+  <audio id="tudum-audio" src="assets/tudum.mp3" preload="auto"></audio>
+  <audio id="bg-music" loop></audio>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
